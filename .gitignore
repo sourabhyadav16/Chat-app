@@ -1,0 +1,27 @@
+# Node modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment files
+.env
+client/.env
+server/.env
+*.env.local
+
+# Server uploads (ignore upload files but allow directories themselves via .gitkeep)
+server/uploads/profiles/*
+!server/uploads/profiles/.gitkeep
+server/uploads/files/*
+!server/uploads/files/.gitkeep
+
+# IDEs and OS files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
