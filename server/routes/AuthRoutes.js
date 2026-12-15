@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { login, signup, getUserInfo, updateProfile , addProfileImage, removeProfileImage, logout} from "../controllers/AuthController.js";
-import { verifyToken } from "../middlewares/authMiddleware.js";
+import { verifyToken } from "../middlewares/AuthMiddleware.js";
 import multer from "multer";
 
 const authRoutes = Router();
