@@ -6,7 +6,7 @@ import { getColor } from "../lib/utils";
 
 const ContactList =({contacts, isChannel= false})=>{
     
-    const {selectedChatData, setSelectedChatMessages, setSelectedChatData, setSelectedChatType, selectedChatType} = useAppStore();
+    const {selectedChatData, setSelectedChatMessages, setSelectedChatData, setSelectedChatType} = useAppStore();
 
     const handleClick = (contact) => {
         if(isChannel){

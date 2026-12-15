@@ -28,7 +28,6 @@ const MessageContainer = () => {
     }
     const getChannelMessages = async() => {
       try{
-        console.log("HI");
         const response = await apiClient.get(`${GET_CHANNEL_MESSAGES}/${selectedChatData._id}`,{withCredentials:true});
         if(response.data.messages){
           setSelectedChatMessages(response.data.messages);
@@ -80,7 +79,6 @@ const MessageContainer = () => {
   }
 
   const renderChannelMessages = (message) => {
-    console.log(message);
     return(<div className={`mt-5 ${message.sender._id !== userInfo.id ? "text-left":"text-right"}`}>
       {
         message.messageType === "text" && <div className={`${message.sender._id === userInfo.id ? "bg-[#8417ff]/5 text-[#8417ff]/90 border-[#8417ff]/50" :

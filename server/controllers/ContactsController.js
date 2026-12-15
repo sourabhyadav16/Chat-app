@@ -112,14 +112,12 @@ export const getContactsForDMList = async(req, res, next) => {
 export const getAllContacts = async(req, res, next) => {
     try{
         const users = await User.find({_id:{$ne:req.userId}},"firstName lastName _id email");
-        console.log(users);
         const contacts = users.map((user)=>{
             return {
             label: user.firstName ? `${user.firstName} ${user.lastName}` : user.email,
             value:user._id
             }
         })
-        console.log(contacts);
         return res.status(200).json({
             contacts
         });

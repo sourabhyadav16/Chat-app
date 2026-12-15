@@ -18,7 +18,7 @@ import { useAppStore } from "../../../../../../store/index.js";
 const CreateChannel = () => {
     const [newChannelModal, setNewChannelModal] = useState(false);
     const [allContacts,setAllContacts] = useState([]);
-    const {setSelectedChatType, setSelectedChatData, addChannel} = useAppStore();
+    const {addChannel} = useAppStore();
     const [selectedContacts,setSelectedContacts] = useState([]);
     const [channelName,setChannelName] = useState("");
 

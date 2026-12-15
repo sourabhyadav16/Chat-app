@@ -109,7 +109,6 @@ export const updateProfile = async(req, res, next) => {
     try{
         const {userId} = req;
         const {firstName,lastName, color} = req.body;
-        console.log(firstName, lastName, color);
         if(!firstName || !lastName ){
             return res.status(400).send("All fields are required");
         }

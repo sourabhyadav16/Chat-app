@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import './App.css'
 import { useEffect } from 'react'
 import Auth from './pages/auth/index.jsx'
 import Chat from './pages/chat/index.jsx'

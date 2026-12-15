@@ -25,7 +25,6 @@ export const SocketProvider = ({children}) => {
                 }
             })
             socket.current.on("connect", ()=>{
-                console.log("Connected to socket server");
             })
 
             const handleRecieveMessage = (message) => {

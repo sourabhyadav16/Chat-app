@@ -1,7 +1,7 @@
 import Background from '@/assets/login2.png'
 import Victory from '@/assets/victory.svg'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/Tabs'
-import { Input } from '@/components/ui/Input'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Input } from '@/components/ui/input'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/button.jsx'
@@ -48,33 +48,40 @@ const Auth = () => {
     }
 
     const handleLogin = async() => {
-        try{
+        try {
             if(validateLogin()){  
-           const response = await apiClient.post(LOGIN_ROUTE, {email,password}, {withCredentials:true});
-           if(response.data.user.id){
-                setUserInfo(response.data.user);
-                if( response.data.user.profileSetup ){
-                    navigate("/chat");
+                const response = await apiClient.post(LOGIN_ROUTE, {email,password}, {withCredentials:true});
+                if(response.data.user.id){
+                    setUserInfo(response.data.user);
+                    if( response.data.user.profileSetup ){
+                        navigate("/chat");
+                    }
+                    else{
+                        navigate("/profile");
+                    }
                 }
-                else{
-                    navigate("/profile");
-                }
-           }
-        }
-        }catch(error){
+            }
+        } catch(error) {
             console.error("Error in handleLogin", error);
+            const errorMessage = error.response?.data || "An error occurred during login";
+            toast(errorMessage);
         }
     }
     const handleSignUp = async() => {
-        if(validateSignup()){  
-           const response = await apiClient.post(SIGNUP_ROUTE, {email,password}, {withCredentials:true});
-           if(response.status === 201){
-                toast("Signup Successful");
-                setUserInfo(response.data.user);
-                navigate("/profile");
-           }
+        try {
+            if(validateSignup()){  
+                const response = await apiClient.post(SIGNUP_ROUTE, {email,password}, {withCredentials:true});
+                if(response.status === 201){
+                    toast("Signup Successful");
+                    setUserInfo(response.data.user);
+                    navigate("/profile");
+                }
+            }
+        } catch(error) {
+            console.error("Error in handleSignUp", error);
+            const errorMessage = error.response?.data || "An error occurred during signup";
+            toast(errorMessage);
         }
-
     }
 
     return (

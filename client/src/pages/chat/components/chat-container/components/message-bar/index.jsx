@@ -28,9 +28,6 @@ const MessageBar = () => {
         fileUrl:undefined
       });
     }else if(selectedChatType === "channel"){
-      console.log(message);
-      console.log(userInfo.id);
-      console.log(selectedChatData);
         socket.emit("send-channel-message",{
           sender:userInfo.id,
           content:message,

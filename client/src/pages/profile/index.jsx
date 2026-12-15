@@ -32,8 +32,6 @@ const Profile = () => {
     }, [userInfo]);
     const validateProfile = () => {
         if(!firstName){
-            console.log(userInfo.firstName);
-            console.log(firstName);
             toast("First name is required"); 
             return false;
         }
@@ -70,7 +68,6 @@ const Profile = () => {
 
     const handleImageChange = async(event) => {
         const file = event.target.files[0];
-        console.log(event.target.files);
         if(file){
             const formData = new FormData();
             formData.append("profile-image", file);
@@ -78,7 +75,6 @@ const Profile = () => {
 
             if(response.status === 200 && response.data.image){
                 setImage(response.data.image);
-                console.log(response.data.image);   
                 setUserInfo(prev => ({...prev, image: response.data.image}));
                 toast("Profile image updated successfully", {duration: 3000});
             }
@@ -106,7 +102,6 @@ const Profile = () => {
                 toast("Failed to remove profile image", {duration: 3000});
             }
         }catch(error){
-            console.log("Hello");
             console.log(error);
             toast("Failed to remove profile image", {duration: 3000});
         }
